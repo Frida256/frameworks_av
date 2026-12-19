@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: Apache-2.0
+// Separate vendor-only conversion library for Dolby AIDL effects built against V3.
+// The historical sources and headers are imported by import-source.sh.
+cc_library_shared {
+    name: "libaudio_aidl_conversion_common_ndk_dolby",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "AidlConversionCppNdk.cpp",
+        "AidlConversionNdk.cpp",
+    ],
+    local_include_dirs: [
+        "include",
+        "audio_common_include",
+    ],
+    header_libs: [
+        "libaudio_system_headers",
+        "libhardware_headers",
+        "libbase_headers",
+        "liberror_headers",
+        "libsystem_headers",
+    ],
+    shared_libs: [
+        "android.media.audio.common.types-V3-ndk",
+        "android.hardware.audio.common-V3-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "libstagefright_foundation",
+        "libutils",
+    ],
+    static_libs: [
+        "libaudioaidlcommon",
+    ],
+    cflags: [
+        "-DBACKEND_NDK",
+    ],
+    min_sdk_version: "31",
+}
